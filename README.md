@@ -29,22 +29,4 @@ The workspace is split into five crates to keep business rules isolated from HTT
 | `crates/worker` | Background Tokio loop polling `outbox_events` with graceful `SIGTERM` shutdown for reliable delivery. |
 | `crates/telemetry` | Structured logging (`tracing`), OpenTelemetry setup, health probes (`/health/live`, `/health/ready`), and shutdown helpers. |
 
-## Project Structure
-
-```text
-
-ledgergate/
-├── Cargo.toml
-├── .gitignore
-├── migrations/
-│   └── 0001_init.sql
-└── crates/
-    ├── api/
-    ├── domain/
-    ├── infra/
-    ├── telemetry/
-
-    └── worker/
-
-    └── worker/
 
