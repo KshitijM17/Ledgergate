@@ -72,7 +72,9 @@ async fn health_live() -> &'static str {
     liveness_status()
 }
 
-async fn health_ready(State(state): State<Arc<AppState>>) -> Result<&'static str, (StatusCode, String)> {
+async fn health_ready(
+    State(state): State<Arc<AppState>>,
+) -> Result<&'static str, (StatusCode, String)> {
     readiness_check(|| async {
         sqlx::query_scalar!("SELECT 1")
             .fetch_one(&state.db)
@@ -101,7 +103,10 @@ async fn create_order(
         .get("idempotency-key")
         .and_then(|v| v.to_str().ok())
         .filter(|s| !s.trim().is_empty())
-        .ok_or((StatusCode::BAD_REQUEST, "missing Idempotency-Key header".into()))?;
+        .ok_or((
+            StatusCode::BAD_REQUEST,
+            "missing Idempotency-Key header".into(),
+        ))?;
 
     let mut tx = state
         .db

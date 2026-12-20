@@ -5,8 +5,7 @@ use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt, Env
 
 /// Initializes structured JSON logging controlled by RUST_LOG (default: info).
 pub fn init_logging(service_name: &str) -> anyhow::Result<()> {
-    let filter = EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| EnvFilter::new("info"));
+    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
 
     let fmt_layer = fmt::layer()
         .json()
@@ -39,8 +38,7 @@ where
 
 /// Waits for Ctrl+C (SIGINT) or SIGTERM so callers can drain in-flight work.
 pub async fn shutdown_signal() {
-    let mut sigterm = signal(SignalKind::terminate())
-        .expect("failed to install SIGTERM handler");
+    let mut sigterm = signal(SignalKind::terminate()).expect("failed to install SIGTERM handler");
 
     tokio::select! {
         _ = tokio::signal::ctrl_c() => {
