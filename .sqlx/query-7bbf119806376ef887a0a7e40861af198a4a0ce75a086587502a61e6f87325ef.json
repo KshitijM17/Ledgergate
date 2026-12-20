@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO orders (id, tenant_id, amount_minor, currency, status) VALUES ($1, $2, $3, $4, 'created')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7bbf119806376ef887a0a7e40861af198a4a0ce75a086587502a61e6f87325ef"
+}

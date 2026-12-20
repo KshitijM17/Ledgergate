@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO outbox_events (id, tenant_id, event_type, payload) VALUES ($1, $2, 'order.created', $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c2f0ec60d087b981c5317e72348d862ea29fc6d2ce9d261cca2491f7411d8d33"
+}
